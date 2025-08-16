@@ -1,0 +1,35 @@
+---
+import { ClientRouter } from "astro:transitions";
+import NavBar from "../components/NavBar.astro";
+import "../styles/global.css";
+
+interface MainLayoutProps {
+  pageTitle: string;
+  pageDescription: string;
+}
+
+const { pageTitle, pageDescription } = Astro.props as MainLayoutProps;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <!-- Page Resources -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="description" content={pageDescription} />
+    <title>Floor-Wide-Web | {pageTitle}</title>
+    <!-- Page Resources -->
+    <ClientRouter />
+  </head>
+  <body>
+    <NavBar transition:persist />
+
+    <div id="wrapper" class="mt-12" transition:animate="fade">
+      <slot />
+    </div>
+  </body>
+</html>

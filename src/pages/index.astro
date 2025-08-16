@@ -1,0 +1,32 @@
+---
+import FancyHeading from "@/components/FancyHeading.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+---
+
+<MainLayout
+  pageTitle="Your Solution to Complex Web Development"
+  pageDescription="Your solution to complex web development."
+>
+  <div class="left-[50%] translate-[-50%] absolute animate-fade-slide">
+    <FancyHeading>❝ Your Solution to Complex Web Development! ❞</FancyHeading>
+    <h1 class="mt-4 text-3xl font-semibold">&mdash; A Happy Client</h1>
+  </div>
+</MainLayout>
+
+<style>
+  @keyframes fade-slide {
+    0% {
+      top: 40%;
+      opacity: 0;
+    }
+
+    100% {
+      top: 50%;
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-slide {
+    animation: fade-slide 1.5s ease-out forwards;
+  }
+</style>

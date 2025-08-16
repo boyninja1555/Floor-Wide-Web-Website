@@ -1,0 +1,41 @@
+---
+import developers from "@/assets/developers.json"
+import FancyHeading from "@/components/FancyHeading.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import DeveloperCard from "@/components/DeveloperCard.astro";
+---
+
+<MainLayout
+  pageTitle="Developer List"
+  pageDescription="Choose from our list of lead developers to build your next project!"
+>
+  <div class="mx-auto px-4 max-w-3xl animate-fade-slide">
+    <div class="max-w-none">
+      <FancyHeading>Developer List</FancyHeading>
+
+      <div class="flex flex-wrap gap-[.5em] mt-[1em]">
+        {developers.map((developer) => (
+          <DeveloperCard {...developer} />
+        ))}
+      </div>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  @keyframes fade-slide {
+    0% {
+      top: 40%;
+      opacity: 0;
+    }
+
+    100% {
+      top: 50%;
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-slide {
+    animation: fade-slide 1.5s ease-out forwards;
+  }
+</style>

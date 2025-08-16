@@ -1,0 +1,34 @@
+[
+  {
+    "fullName": [
+      "Floor",
+      "Mann"
+    ],
+    "githubUsername": "boyninja1555",
+    "email": "flappyfloorg@gmail.com",
+    "badges": [
+      {
+        "text": "2 Years XP",
+        "variant": "secondary",
+        "isBoolean": false
+      },
+      {
+        "text": "0 Devs",
+        "variant": "primary",
+        "isBoolean": false
+      },
+      {
+        "text": "Designer",
+        "variant": "secondary",
+        "isBoolean": true,
+        "class": "bg-blue-500 text-white dark:bg-blue-600"
+      },
+      {
+        "text": "Full Stack",
+        "variant": "secondary",
+        "isBoolean": true,
+        "class": "bg-yellow-500 text-white dark:bg-yellow-600"
+      }
+    ]
+  }
+]

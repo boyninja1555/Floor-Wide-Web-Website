@@ -1,0 +1,72 @@
+---
+import { Card, CardContent } from "./ui/card";
+import DeveloperAvatar from "./jsx/DeveloperAvatar";
+import { Badge } from "./ui/badge";
+import { BadgeCheckIcon } from "lucide-react";
+
+export type BadgeVariant = "default" | "secondary" | "destructive" | "outline";
+
+export interface Badge {
+  text: string;
+  variant: BadgeVariant;
+  isBoolean: boolean;
+  class?: string;
+}
+
+export interface DeveloperCardProps {
+  fullName: [string, string];
+  githubUsername: string;
+  email: string;
+  badges: Badge[];
+}
+
+const { fullName, githubUsername, email, badges } =
+  Astro.props as DeveloperCardProps;
+---
+
+<Card
+  className="shadow-md rounded-2xl border border-muted bg-card/60 backdrop-blur"
+>
+  <CardContent className="flex items-center gap-4">
+    <DeveloperAvatar
+      fullName={fullName}
+      githubUsername={githubUsername}
+      client:visible
+    />
+
+    <div class="flex flex-col">
+      <span class="text-xl font-semibold">{fullName[1]}, {fullName[0]}</span>
+
+      <a href={`mailto:${email}`}>
+        {email}
+      </a>
+      <a
+        href={`https://github.com/${githubUsername}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        @{githubUsername}
+      </a>
+
+      <div class="badges flex flex-wrap gap-2 mt-[.5em] w-full">
+        <!-- <Badge variant="secondary"> 4 Years EXP </Badge>
+        <Badge
+          variant="secondary"
+          className="bg-blue-500 text-white dark:bg-blue-600"
+        >
+          <BadgeCheckIcon />
+          Designer
+        </Badge>
+        <Badge variant="destructive">18 Devs</Badge> -->
+        {
+          badges.map((badge: Badge) => (
+            <Badge variant={badge.variant} className={badge.class}>
+              {badge.isBoolean && <BadgeCheckIcon />}
+              {badge.text}
+            </Badge>
+          ))
+        }
+      </div>
+    </div>
+  </CardContent>
+</Card>

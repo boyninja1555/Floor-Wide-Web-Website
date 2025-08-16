@@ -1,0 +1,27 @@
+---
+import { pageLinks } from "@/page-links";
+import NavBack from "./jsx/NavBack";
+import { Button } from "./ui/button";
+---
+
+<nav class="w-full h-12 top-0 left-0 fixed z-50">
+  <NavBack client:visible />
+
+  <div
+    class="flex items-center justify-between px-[2em] w-full h-full absolute"
+  >
+    <a href="#" class="override">Floor-Wide-Web</a>
+
+    <ul class="flex items-center justify-end gap-[.5em]">
+      {
+        pageLinks.map((pageLink: PageLink) => (
+          <Button variant={pageLink?.important ? "default" : "ghost"}>
+            <a href={pageLink.path} class="override">
+              {pageLink.title}
+            </a>
+          </Button>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
